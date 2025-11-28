@@ -1,0 +1,54 @@
+@model WebApplication1.Models.Plane
+@{
+    ViewData["Title"] = "Edit Plane";
+    var manufacturers = ViewBag.Manufacturers as List<WebApplication1.Models.Manufacturer>;
+}
+
+<h1>Edit Plane</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Model"></label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Capacity"></label>
+        <input asp-for="Capacity" class="form-control" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Fuel"></label>
+        <input asp-for="Fuel" class="form-control" />
+        <span asp-validation-for="Fuel" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Distance"></label>
+        <input asp-for="Distance" class="form-control" />
+        <span asp-validation-for="Distance" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Manufacturer</label>
+        <select asp-for="ManufacturerId" class="form-control">
+            @if (manufacturers != null)
+            {
+                foreach (var m in manufacturers)
+                {
+                    <option value="@m.Id" selected="@(m.Id == Model.ManufacturerId)">
+                        @m.Name (@m.Country)
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

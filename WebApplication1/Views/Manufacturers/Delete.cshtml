@@ -1,0 +1,19 @@
+@model WebApplication1.Models.Manufacturer
+
+@{
+    ViewData["Title"] = "Delete Manufacturer";
+}
+
+<h1>Видалити виробника</h1>
+
+<h3>Ти впевнений, що хочеш видалити цього виробника?</h3>
+
+<div>
+    <h4>@Model.Name (@Model.Country, @Model.YearFounded)</h4>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

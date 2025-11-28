@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WebApplication1.Models.Plane>
+
+@{
+    ViewData["Title"] = "Список літаків";
+}
+
+<h1 id="planes-title">Список літаків</h1>
+
+<p>
+    <a id="create-plane-link" asp-action="Create" class="btn btn-primary">
+        Додати літак
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Модель</th>
+            <th>Місткість</th>
+            <th>Паливо</th>
+            <th>Виробник</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Model</td>
+            <td>@item.Capacity</td>
+            <td>@item.Fuel</td>
+
+<td>@item.Manufacturer?.Name</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+
+<form asp-action="DeleteAll" method="post">
+    <button type="submit" class="btn btn-danger">Delete All Planes</button>
+</form>
